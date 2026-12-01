@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SOS Local</title>
+  <meta name="description" content="Botón de emergencia individual que funciona sin conexión.">
+  <meta name="theme-color" content="#b91c1c">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="top">
+    <h1>SOS Local</h1>
+    <div class="top-actions">
+      <button id="btn-install" class="btn btn-small" type="button" hidden>Instalar app</button>
+      <span id="net-status" class="net" role="status"></span>
+    </div>
+  </header>
+
+  <!-- Aviso permanente mientras exista alguna alerta sin enviar -->
+  <div id="banner" class="banner" hidden>
+    <p id="banner-text" role="alert"></p>
+    <a id="banner-send" class="btn btn-banner" hidden>Enviar ahora</a>
+  </div>
+
+  <main>
+    <section id="view-home" class="view view-home">
+      <p id="contact-summary" class="muted"></p>
+
+      <fieldset class="types">
+        <legend>Tipo de alerta</legend>
+        <label><input type="radio" name="alert-type" value="medica" checked><span>🚑 Médica</span></label>
+        <label><input type="radio" name="alert-type" value="seguridad"><span>🚨 Seguridad</span></label>
+        <label><input type="radio" name="alert-type" value="asistencia"><span>🤝 Asistencia</span></label>
+      </fieldset>
+
+      <button id="btn-sos" class="sos" type="button" aria-label="Enviar alerta de emergencia">SOS</button>
+
+      <p id="sos-status" class="status" aria-live="assertive">Presiona el botón en caso de emergencia.</p>
+      <a id="send-now" class="btn btn-primary" hidden>Enviar ahora</a>
+
+      <p id="geo-status" class="muted" aria-live="polite">Buscando tu ubicación…</p>
+      <button id="btn-geo-retry" class="btn btn-small" type="button" hidden>Reintentar ubicación</button>
+    </section>
+
+    <section id="view-history" class="view" hidden>
+      <h2>Historial</h2>
+      <p class="muted">“Enviada” significa que se abrió WhatsApp o SMS con el mensaje. Confirma el envío en esa app.</p>
+      <p id="history-empty">Todavía no hay alertas.</p>
+      <ul id="history-list" class="history"></ul>
+    </section>
+
+    <section id="view-settings" class="view" hidden>
+      <h2>Ajustes</h2>
+      <form id="settings-form" novalidate>
+        <label for="contact-name">Nombre del contacto de emergencia</label>
+        <input id="contact-name" name="name" type="text" autocomplete="off" maxlength="60" required>
+
+        <label for="contact-phone">Teléfono con lada internacional</label>
+        <input id="contact-phone" name="phone" type="tel" inputmode="tel" autocomplete="off" placeholder="+52 55 1234 5678" required>
+
+        <fieldset>
+          <legend>Canal preferido</legend>
+          <label class="inline"><input type="radio" name="channel" value="whatsapp" checked> WhatsApp</label>
+          <label class="inline"><input type="radio" name="channel" value="sms"> SMS</label>
+        </fieldset>
+
+        <label for="default-type">Tipo de alerta por defecto</label>
+        <select id="default-type" name="defaultType">
+          <option value="medica">Médica</option>
+          <option value="seguridad">Seguridad</option>
+          <option value="asistencia">Asistencia rápida</option>
+        </select>
+
+        <button class="btn btn-primary" type="submit">Guardar contacto</button>
+        <p id="settings-message" class="status" aria-live="polite"></p>
+      </form>
+
+      <h3>Avisos del sistema (opcional)</h3>
+      <p id="notif-status" class="muted"></p>
+      <button id="btn-notif" class="btn btn-small" type="button">Activar avisos</button>
+
+      <p id="ios-hint" class="muted" hidden>Para instalar en iPhone o iPad: toca Compartir y después “Añadir a pantalla de inicio”.</p>
+    </section>
+  </main>
+
+  <nav class="tabs" aria-label="Secciones">
+    <button type="button" data-view="home" aria-current="page">Inicio</button>
+    <button type="button" data-view="history">Historial</button>
+    <button type="button" data-view="settings">Ajustes</button>
+  </nav>
+
+  <!-- Scripts clásicos (no módulos ES) para poder reutilizar db.js y messaging.js dentro del Service Worker.
+       El orden importa: cada archivo usa lo que definieron los anteriores. -->
+  <script src="https://cdn.jsdelivr.net/npm/dexie@4.0.11/dist/dexie.min.js" crossorigin="anonymous"></script>
+  <script src="js/db.js"></script>
+  <script src="js/geolocation.js"></script>
+  <script src="js/messaging.js"></script>
+  <script src="js/sync.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
