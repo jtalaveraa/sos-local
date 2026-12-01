@@ -1,0 +1,3 @@
+# Archivos locales que no forman parte de la app
+.DS_Store
+.claude/

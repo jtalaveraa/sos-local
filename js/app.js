@@ -145,9 +145,9 @@
       map.href = messaging.mapsLink(alert.location);
       map.target = '_blank';
       map.rel = 'noopener';
-      place.append('📍 ', map, approximate ? ' (ubicación aproximada)' : '');
+      place.append('Ubicación: ', map, approximate ? ' (aproximada)' : '');
     } else {
-      place.textContent = '📍 Sin ubicación';
+      place.textContent = 'Sin ubicación';
     }
     item.append(place);
 

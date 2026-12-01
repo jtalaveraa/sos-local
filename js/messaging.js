@@ -30,7 +30,7 @@
 
   function buildMessage(alert, contact) {
     const lines = [
-      `🆘 SOS: ${TYPES[alert.type] || TYPES.asistencia}`,
+      `SOS: ${TYPES[alert.type] || TYPES.asistencia}`,
       `${contact.name}, necesito ayuda.`
     ];
     const location = alert.location;

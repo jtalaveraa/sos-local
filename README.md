@@ -29,9 +29,69 @@ La geolocalización y los Service Workers exigen **HTTPS**. Cualquier hosting es
 
 Todas las rutas son relativas, así que funciona también en una subcarpeta.
 
-> **Al actualizar la app**, sube el número de `CACHE_NAME` en `sw.js` (por ejemplo,
-> `sos-local-v2`). Si no, los dispositivos seguirán usando la versión guardada. Los cambios se
-> ven al recargar la página por segunda vez.
+> **Al actualizar la app**, sube el número de `CACHE_NAME` en `sw.js` (por ejemplo, de
+> `sos-local-v2` a `sos-local-v3`). Si no, los dispositivos seguirán usando la versión
+> guardada. Los cambios se ven al recargar la página por segunda vez.
+
+## Cómo actualizar la app publicada
+
+La app está en <https://jtalaveraa.github.io/sos-local/>. **Todo lo que se sube a la rama
+`main` se publica** al cabo de unos minutos.
+
+### Preparar una computadora (solo la primera vez)
+
+1. Tener Git instalado y una cuenta de GitHub.
+2. La persona dueña del repositorio debe invitar a quien vaya a colaborar en
+   *Settings → Collaborators → Add people*, y la invitación debe aceptarse.
+3. Iniciar sesión en GitHub desde la computadora, por ejemplo con
+   [GitHub CLI](https://cli.github.com) (`gh auth login`) o con
+   [GitHub Desktop](https://desktop.github.com).
+4. Descargar el proyecto:
+
+   ```bash
+   git clone https://github.com/jtalaveraa/sos-local.git
+   cd sos-local
+   ```
+
+5. Configurar el nombre y correo con los que se firmarán los cambios. Como el repositorio es
+   público, conviene usar el correo `noreply` que aparece en *GitHub → Settings → Emails*:
+
+   ```bash
+   git config user.name "tu-usuario"
+   git config user.email "tu-correo-noreply@users.noreply.github.com"
+   ```
+
+### Cada vez que se hace un cambio
+
+1. Traer los cambios de las demás personas antes de editar:
+
+   ```bash
+   git pull
+   ```
+
+2. Editar los archivos y probarlos en <http://localhost:8080>:
+
+   ```bash
+   python3 -m http.server 8080
+   ```
+
+3. Subir el número de `CACHE_NAME` en `sw.js`.
+4. Revisar qué archivos cambiaron:
+
+   ```bash
+   git status
+   ```
+
+5. Guardar y publicar:
+
+   ```bash
+   git add -A
+   git commit -m "Describe el cambio"
+   git push
+   ```
+
+Si `git push` es rechazado porque alguien subió algo antes, ejecuta `git pull --rebase` y
+vuelve a intentarlo. Quien no sea colaborador puede hacer un *fork* y enviar un *pull request*.
 
 ## Cómo usarlo
 

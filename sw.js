@@ -7,7 +7,7 @@
 'use strict';
 
 // Sube este número cada vez que cambies un archivo, o se seguirá usando la copia vieja
-const CACHE_NAME = 'sos-local-v1';
+const CACHE_NAME = 'sos-local-v2';
 // Debe coincidir con la URL usada en index.html
 const DEXIE_URL = 'https://cdn.jsdelivr.net/npm/dexie@4.0.11/dist/dexie.min.js';
 
